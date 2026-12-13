@@ -7,7 +7,7 @@
       "name": "make-blender-video",
       "source": "./",
       "description": "Turn your app screens into a 3D product video in Blender, with music and sound effects, rendered locally.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "category": "media",
       "tags": ["blender", "video", "motion-design"]
     }

@@ -1,6 +1,9 @@
 """Проверки без Blender и браузера. Каждая проверка ролика здесь же получает испорченный вход и обязана его поймать."""
+import os
+import re
 import shutil
 import subprocess
+import sys
 
 import cards
 import checks
@@ -180,6 +183,21 @@ def test_limiter_keeps_peaks_down():
     x = np.zeros((2, 48000))
     x[:, 1000:1400] = 3.0
     assert np.abs(x * synth.limiter(x)).max() <= 10 ** (-2.4 / 20) + 1e-6
+
+
+def test_sound_for_any_video_from_the_guide(tmp_path):
+    """Код из sound.md запускается как написан, и удары стоят на своих секундах."""
+    code = re.search(r"```python\n(.*?)```", (SKILL / "references" / "sound.md").read_text(encoding="utf-8"), re.S).group(1)
+    (tmp_path / "my-sound.py").write_text(code, encoding="utf-8")
+    subprocess.run([sys.executable, "my-sound.py"], cwd=tmp_path, check=True, env={**os.environ, "MBV_SCRIPTS": str(SKILL / "scripts"), "PYTHONUTF8": "1"})
+    mix, fx = synth.load(tmp_path / "sound/mix.wav"), synth.load(tmp_path / "sound/effects.wav")
+    lufs, peak = synth.loudness(tmp_path / "sound/mix.wav")
+    assert mix.shape[1] == 6 * synth.SR and lufs == pytest.approx(-14, abs=0.8) and peak <= -1
+    assert checks.clicks(mix) == []
+    top = synth.cut(fx, 900)                           # выше 900 Гц: там щелчок касания, а не хвост прошлого удара
+    loud = lambda t: np.abs(top[:, int(t * synth.SR):int((t + 0.03) * synth.SR)]).max()
+    hit = lambda t: loud(t) > 1.5 * loud(t - 0.04)
+    assert [t for t in (1.0, 1.25, 1.5, 1.75, 2.6, 2.7, 2.8, 2.9, 3.0) if hit(t)] == [1.0, 1.5, 2.6, 2.8, 3.0]
 
 
 def test_full_soundtrack(tmp_path):

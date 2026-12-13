@@ -30,6 +30,9 @@ def at(beat):
 
 # ═════════════ эффекты ═════════════
 def effects(events, length, shift=0):
+    """Дорожка эффектов по списку событий. Обязательны только t (секунда) и kind (вид), остальное — по умолчанию.
+
+    У ударов cut_hard и assembled поле bass — нота MIDI, на которой звучит бас в эту секунду."""
     dry, wet = track(length), track(length)
     n = lambda m: note(m + shift)
 
@@ -46,7 +49,7 @@ def effects(events, length, shift=0):
             fx(whoosh(0.30, (500, 2100, 900), 0.45, 0.5), t - 0.13, 0.30, pan, 0.4)
             fx(tap(n(64), ((1, 1, 0.07), (2, 0.4, 0.04), (3.01, 0.2, 0.03)), 0.2, 0.1), t, 0.20, pan, 0.5)
         elif kind == "ring_card":
-            v, i = e["speed"], int(t * 30)
+            v, i = e.get("speed", 0.7), int(t * 30)
             d = 0.13 + 0.16 * (1 - v)
             fx(whoosh(d, (900, 3800 * (0.85 if i % 2 else 1), 1500), 0.42, 0.55, 1.6, 1.8), t - 0.42 * d, 0.30 + 0.42 * v, (0.85, 0.1), 0.22)
             fx(tap(620 + 37 * (i * 5 % 7), body=0.25, click=0.4), t + 0.01, 0.05 + 0.10 * v, pan, 0.3)
@@ -59,12 +62,13 @@ def effects(events, length, shift=0):
             fx(whoosh(0.75, (260, 1500, 320), 0.62, 0.9, 2.2, 1.6), t - 0.46, 0.75, (-0.6, 0.6), 0.5)
         elif kind == "cut_hard":
             fx(whoosh(1.0, (300, 5200, 900), 0.93, 0.9, 2.6, 1.0), t - 0.93, 0.62, (0.2, 0.0), 0.4)
-            fx(impact(n(28)), t, 0.56, 0, 0.25)
+            fx(impact(note(e["bass"]) if "bass" in e else n(28)), t, 0.56, 0, 0.25)
             fx(whoosh(1.5, (900, 420, 130), 0.10, 0.9, 1.0, 1.7), t - 0.10, 0.80, (0.55, -0.25), 0.5)
             for k, m in enumerate((3, 5, 7, 8, 6)):
                 fx(bell(n(SCALE[m]), 1.0, 0.6, 0.22), t + 0.10 + 0.055 * k, 0.045, -0.5 + 0.25 * k, 1.2)
         elif kind == "land_big":
-            fx(whoosh(e["flight"] * 0.95, (320, 1500, 420), 0.52, 0.6, 1.8, 2.2), e["takeoff"] + 0.02, 0.46, (float(np.sign(e["from"])) * 0.9, pan), 0.35)
+            flight = e.get("flight", 0.9)
+            fx(whoosh(flight * 0.95, (320, 1500, 420), 0.52, 0.6, 1.8, 2.2), e.get("takeoff", t - flight * 0.8) + 0.02, 0.46, (float(np.sign(e.get("from", pan))) * 0.9, pan), 0.35)
             fx(tap(n((62, 71, 74, 69, 66, 62, 74)[i % 7]), ((1, 0.8, 0.07), (2.76, 0.45, 0.035), (5.4, 0.25, 0.018)), 0.85, 0.55), t, 0.50, pan, 0.35)
         elif kind == "land_small":
             # мелкие карточки поднимаются по звукоряду: ряд плиток звучит гаммой
@@ -83,7 +87,7 @@ def effects(events, length, shift=0):
                 fx(bell(n(m), 1.2, 0.8, 0.30), t + 0.27 + 0.10 * k, 0.13, pan, 0.9)
         elif kind == "assembled":
             fx(whoosh(1.1, (350, 6200, 1200), 0.94, 0.9, 2.8, 1.0), t - 1.03, 0.42, 0, 0.4)
-            fx(impact(n(26)), t, 0.58, 0, 0.3)
+            fx(impact(note(e["bass"]) if "bass" in e else n(26)), t, 0.58, 0, 0.3)
             grains = np.random.default_rng(3)
             for k in range(26):                        # блик проходит по стеклу слева направо
                 x = k / 25

@@ -46,6 +46,18 @@ Show me stills first. Take numbers and copy only from the product.
 
 The agent speaks your language. The reference files are in Russian, agents read them fine.
 
+## Sound for any video
+
+Music and effects are written by code, with no recordings. In the standard animation they follow the motion by
+themselves. For any other finished clip, ask:
+
+```text
+/make-blender-video
+Add sound design and music to the finished video ‹file›. Do not touch the picture.
+Mood: ‹which›. Key moment: ‹second and what happens›.
+First show me a table: second, event, sound.
+```
+
 ## Without an agent
 
 ```bash

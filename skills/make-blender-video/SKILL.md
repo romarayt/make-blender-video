@@ -6,13 +6,13 @@ description: >-
   считается на компьютере пользователя, без нейросетей для видео. Используй, когда просят «сделай 3D-ролик»,
   «анимацию в Blender», «рекламный ролик приложения», «оживи интерфейс в 3D», «ролик как у Apple или Google»,
   «3D-заставку с логотипом», «собери экран из карточек», «сделай ролик по этому референсу», «добавь звук и
-  музыку к ролику», «/make-blender-video». Use when the user asks for a 3D product video, an animated UI
+  музыку к ролику», «сделай sound design к видео», «/make-blender-video». Use when the user asks for a 3D product video, an animated UI
   reveal, a Blender motion design clip, a SaaS launch video or a logo animation rendered locally with Blender.
 license: MIT
 compatibility: >-
   Blender 5.0 или новее, ffmpeg, Python 3.11+ и uv. Проверено на macOS с Apple Silicon. Нейросетей и облака нет.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   repository: "https://github.com/romarayt/make-blender-video"
 ---
 
@@ -44,6 +44,8 @@ metadata:
 8. **Чистовик**: `V render ПАПКА` в фоне. Это долго (около часа на M4 Max), назови срок заранее. Рендер можно
    прервать и продолжить той же командой. По одному Blender за раз.
 9. **Звук**: `V sound ПАПКА`. Моменты берутся из движения, вручную ничего подгонять не нужно.
+   Просят звук к другому готовому видео — рендер не нужен, сразу иди в
+   [звук к любому видео](references/sound.md#звук-к-любому-другому-видео).
 10. **Сборка**: `V mp4 ПАПКА`. Она же проверяет размер, длину, чёрные и замершие кадры, рывки, громкость.
     Открой `out/frames.jpg`. Готово — только когда все строки с ✓ и ты посмотрел кадры сам.
 11. `V blend ПАПКА`, если человек будет править сцену мышкой. `V clean ПАПКА` — после того как ролик принят:
