@@ -1,8 +1,14 @@
 # make-blender-video
 
-**A 3D product video in Blender, built by an AI agent from your own app screen.** You give it a screen, a logo and a
-colour. The agent cuts the screen into cards, sets up light and camera, animates, renders on your computer and adds
-music with sound effects.
+**3D videos in Blender, built by an AI agent.** Describe a scene in words, or give it a screen of your product. The agent
+writes the scene as code, sets up light and camera, reviews test frames and renders the video on your computer.
+
+Two skills are included:
+
+| Skill | What it makes | What you give |
+|---|---|---|
+| [`kino-blender`](#any-scene) | any scene: an object, a title sequence, a place, a chart from a table | one sentence |
+| [`make-blender-video`](#make-your-own) | an ad for an app or a website, with music and sound effects | a screen, a logo, a colour |
 
 ![The Orbita video: a logo with a ring of cards, a queue, a screen assembling itself](docs/img/orbita.webp)
 
@@ -10,7 +16,7 @@ music with sound effects.
 [Русская версия](README.md) · By Roma Rayt — [Telegram](https://t.me/romarayt) ·
 [YouTube](https://www.youtube.com/@romarayt)
 
-No video or image AI is involved. The video above comes entirely from this repository: the screen is an HTML page, the
+No video or image AI is involved. The video above was made with `make-blender-video` and comes entirely from this repository: the screen is an HTML page, the
 logo is an SVG, motion and sound are code. Orbita is a made-up product; replace it with yours.
 
 ## Try it
@@ -32,7 +38,21 @@ In Claude Code:
 
 Then ask: `/make-blender-video build the example and show me the stills`.
 
-For Codex, clone the repository and link `skills/make-blender-video` into `~/.agents/skills/`.
+For Codex, clone the repository and link `skills/kino-blender` and `skills/make-blender-video` into `~/.agents/skills/`.
+
+## Any scene
+
+![Three frames: a perfume bottle on wet stone, a city built from a revenue table, a coffee shop title](docs/img/kino.jpg)
+
+```text
+/kino-blender
+Make a ‹4–6› second video in Blender: ‹an object and where it stands›. Mood: ‹which›.
+Output: rolik.mp4, 1920×1080, 24 fps, and the best frame as kadr.png.
+```
+
+It also builds charts from a CSV file, changes only the light or the caption in a finished scene, and fits the render
+into five minutes if you ask. The whole skill is [one file](skills/kino-blender/SKILL.md). It writes a new scene every
+time, so two runs of the same request differ, and it does not make sound.
 
 ## Make your own
 
@@ -89,7 +109,8 @@ a function in [kit.py](skills/make-blender-video/scripts/kit.py); the finished v
 
 ## Limits
 
-- One standard animation: 10 seconds, 16:9, three scenes. Another composition means writing your own scene from the kit.
+- `make-blender-video` has one standard animation: 10 seconds, 16:9, three scenes. For another story use `kino-blender` or
+  write your own scene from the kit.
 - The final render takes about an hour on an M4 Max GPU and many times longer on a CPU.
 - The full path was run on macOS with Blender 5.3. CI builds the scene and renders test frames on Linux. On Windows only
   card cutting and sound are tested, not rendering.

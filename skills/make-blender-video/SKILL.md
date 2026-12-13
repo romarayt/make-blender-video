@@ -12,7 +12,7 @@ license: MIT
 compatibility: >-
   Blender 5.0 или новее, ffmpeg, Python 3.11+ и uv. Проверено на macOS с Apple Silicon. Нейросетей и облака нет.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   repository: "https://github.com/romarayt/make-blender-video"
 ---
 
@@ -53,6 +53,8 @@ metadata:
 
 ## Правила
 
+- Просят другой сюжет (предмет, место, заставку, график по таблице), а не рекламу экрана — это скилл `kino-blender` из
+  того же набора.
 - Правка после рендера: удали из `build/frames` только изменившиеся кадры и запусти `V render` снова.
 - Число кадров и склейки меняются вместе со звуком: такт музыки привязан к 2,6 / 5,0 / 7,4 с. Другая длина —
   это [своя сцена](references/own-scene.md) и [свой звук](references/sound.md).

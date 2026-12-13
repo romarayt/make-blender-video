@@ -4,7 +4,7 @@ import re
 import subprocess
 
 import pytest
-from conftest import ROOT, SKILL
+from conftest import ROOT, SKILL, SKILLS
 
 FILES = [ROOT / f for f in subprocess.run(["git", "ls-files", "-co", "--exclude-standard"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8").stdout.splitlines()]
 TEXT = [f for f in FILES if f.suffix in (".md", ".py", ".toml", ".json", ".yml", ".html", ".svg", ".txt") and f.exists()]
@@ -31,14 +31,24 @@ def test_links(f):
 def test_versions_match():
     plugin = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))["version"]
     market = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))["plugins"][0]["version"]
-    skill = re.search(r'version: "([^"]+)"', (SKILL / "SKILL.md").read_text(encoding="utf-8")).group(1)
-    assert plugin == market == skill and f"## {plugin}" in (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    assert plugin == market and f"## {plugin}" in (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    for s in SKILLS:
+        assert re.search(r'version: "([^"]+)"', (s / "SKILL.md").read_text(encoding="utf-8")).group(1) == plugin, s.name
 
 
-def test_skill_header():
-    head = (SKILL / "SKILL.md").read_text(encoding="utf-8").split("---")[1]
+@pytest.mark.parametrize("s", SKILLS, ids=lambda s: s.name)
+def test_skill_header(s):
+    head = (s / "SKILL.md").read_text(encoding="utf-8").split("---")[1]
+    assert f"\nname: {s.name}\n" in head
     text = re.search(r"description: >-\n(.*?)\n\w+:", head, re.S).group(1)
     assert len(" ".join(text.split())) <= 1024
+
+
+def test_every_skill_is_in_readme():
+    assert len(SKILLS) == 2
+    for f in ("README.md", "README.en.md"):
+        for s in SKILLS:
+            assert f"`{s.name}`" in (ROOT / f).read_text(encoding="utf-8"), f"{f}: нет {s.name}"
 
 
 def test_nothing_personal():

@@ -1,7 +1,7 @@
 {
   "name": "make-blender-video",
-  "description": "Make a 3D product video in Blender from your own app screens: UI cards fly in and assemble, with glass, light, music and sound effects. Rendered locally, no video AI.",
-  "version": "0.2.0",
+  "description": "Make 3D videos in Blender with an AI agent: any cinematic scene from one sentence, or a product ad from your app screens with music and sound. Rendered locally, no video AI.",
+  "version": "0.3.0",
   "author": { "name": "Roma Rayt", "url": "https://github.com/romarayt" },
   "homepage": "https://github.com/romarayt/make-blender-video",
   "repository": "https://github.com/romarayt/make-blender-video",

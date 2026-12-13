@@ -29,7 +29,9 @@ sudo apt install ffmpeg
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-## Скилл
+## Скиллы
+
+Вместе с `make-blender-video` ставится `kino-blender`. Ему нужны только Blender и ffmpeg.
 
 **Claude Code, плагином** — введите внутри Claude Code:
 
@@ -43,11 +45,13 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 ```bash
 git clone https://github.com/romarayt/make-blender-video ~/.local/share/make-blender-video
 mkdir -p ~/.claude/skills ~/.agents/skills
-ln -s ~/.local/share/make-blender-video/skills/make-blender-video ~/.claude/skills/make-blender-video
-ln -s ~/.local/share/make-blender-video/skills/make-blender-video ~/.agents/skills/make-blender-video
+for s in make-blender-video kino-blender; do
+  ln -s ~/.local/share/make-blender-video/skills/$s ~/.claude/skills/$s
+  ln -s ~/.local/share/make-blender-video/skills/$s ~/.agents/skills/$s
+done
 ```
 
-Первая ссылка — для Claude Code, вторая — для Codex. Обновление: `git -C ~/.local/share/make-blender-video pull`.
+Папка `~/.claude/skills` — для Claude Code, `~/.agents/skills` — для Codex. Обновление: `git -C ~/.local/share/make-blender-video pull`.
 
 ## Проверка
 
