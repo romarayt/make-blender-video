@@ -1,0 +1,15 @@
+{
+  "name": "make-blender-video",
+  "description": "make-blender-video: 3D product videos in Blender, made by an AI agent from code",
+  "owner": { "name": "Roma Rayt", "url": "https://github.com/romarayt" },
+  "plugins": [
+    {
+      "name": "make-blender-video",
+      "source": "./",
+      "description": "Turn your app screens into a 3D product video in Blender, with music and sound effects, rendered locally.",
+      "version": "0.1.0",
+      "category": "media",
+      "tags": ["blender", "video", "motion-design"]
+    }
+  ]
+}

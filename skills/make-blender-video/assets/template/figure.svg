@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <defs>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#E6ECFF"/><stop offset="1" stop-color="#A9B6E8"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A6B"/><stop offset="1" stop-color="#E4447A"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient>
+    <radialGradient id="d" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9FE9FF"/><stop offset="1" stop-color="#2D5BE3"/></radialGradient>
+  </defs>
+  <g transform="rotate(32 150 150)">
+    <path d="M124 222 Q150 300 176 222 Z" fill="url(#c)"/>
+    <path d="M104 150 Q62 178 66 232 Q92 208 118 212 Z M196 150 Q238 178 234 232 Q208 208 182 212 Z" fill="url(#b)"/>
+    <path d="M150 14 Q212 66 202 160 Q198 200 180 224 L120 224 Q102 200 98 160 Q88 66 150 14 Z" fill="url(#a)"/>
+    <path d="M150 14 Q184 43 196 88 L104 88 Q116 43 150 14 Z" fill="url(#b)"/>
+    <circle cx="150" cy="134" r="31" fill="#2A3361"/><circle cx="150" cy="134" r="23" fill="url(#d)"/>
+  </g>
+</svg>

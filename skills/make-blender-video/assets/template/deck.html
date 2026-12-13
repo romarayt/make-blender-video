@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<!-- Карточки, которые летят в первых двух сценах. Их видно долю секунды:
+     на каждой один крупный образ и два-три слова. Всё лишнее в полёте превращается в шум. -->
+<meta charset="utf-8">
+<title>Орбита — карточки</title>
+<style>
+@font-face { font-family: Inter; src: url(fonts/Inter.ttf); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1400px; background: #0C1222; font: 600 24px/1.25 Inter, sans-serif; color: #F1F4FF; padding: 30px; display: grid; grid-template-columns: repeat(3, 420px); gap: 30px; }
+.c { height: 500px; border-radius: 34px; padding: 34px; position: relative; overflow: hidden; background: #172038; border: 2px solid #2A3658; }
+.c h2 { font-size: 40px; line-height: 1.05; letter-spacing: -.03em; font-weight: 740; }
+.c p { margin-top: 10px; opacity: .78; font-size: 23px; }
+.c svg { position: absolute; left: 0; bottom: 0; width: 100%; }
+.big { font-size: 118px; font-weight: 760; letter-spacing: -.06em; line-height: 1; position: absolute; left: 30px; bottom: 30px; font-variant-numeric: tabular-nums; }
+.mint { background: #3EE0B0; color: #06231B; border: 0; }
+.coral { background: #FF7A66; color: #310A05; border: 0; }
+.violet { background: linear-gradient(160deg, #4B33CF, #8A4FE8); border: 0; }
+.sun { background: #FFD166; color: #332200; border: 0; }
+.sky { background: #5CC8FF; color: #04243A; border: 0; }
+.paper { background: #EDF1FF; color: #141B33; border: 0; }
+.days { position: absolute; left: 34px; right: 34px; bottom: 36px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 11px; height: 264px; align-items: end; }
+.days i { border-radius: 15px; background: #2F3D68; display: block; }
+.pills { position: absolute; left: 30px; bottom: 34px; display: flex; flex-wrap: wrap; gap: 13px; width: 360px; }
+.pills b { padding: 15px 24px; border-radius: 40px; font-size: 25px; color: #10162A; }
+.row { position: absolute; left: 30px; right: 30px; height: 78px; border-radius: 22px; background: #202B4A; display: flex; align-items: center; gap: 18px; padding: 0 22px; font-size: 26px; }
+.row i { width: 34px; height: 34px; border-radius: 11px; background: #3EE0B0; }
+</style>
+<section class="c" id="week"><h2>Неделя</h2><p>Видно, где тесно</p><div class="days"><i style="height:46%"></i><i style="height:72%"></i><i style="height:100%;background:#3EE0B0"></i><i style="height:58%"></i><i style="height:34%"></i></div></section>
+<section class="c coral" id="launch"><h2>До запуска</h2><p>Осталось три дня</p><div class="big" style="font-size:250px;bottom:8px">3</div></section>
+<section class="c violet" id="orbits"><h2>Проекты</h2><p>Каждый на своей орбите</p>
+  <svg viewBox="0 0 420 330" fill="none"><g stroke="#FFFFFF" stroke-opacity=".35" stroke-width="5"><circle cx="210" cy="180" r="58"/><circle cx="210" cy="180" r="102"/><circle cx="210" cy="180" r="146"/></g><circle cx="210" cy="180" r="27" fill="#FFFFFF"/><circle cx="262" cy="154" r="17" fill="#FFD166"/><circle cx="121" cy="230" r="22" fill="#3EE0B0"/><circle cx="318" cy="83" r="19" fill="#FF9CC8"/></svg></section>
+<section class="c paper" id="note"><h2>Заметка голосом</h2><p>Сама станет задачей</p>
+  <svg viewBox="0 0 420 250"><g fill="#5B3FE0"><rect x="34" y="96" width="20" height="58" rx="10"/><rect x="70" y="62" width="20" height="126" rx="10"/><rect x="106" y="84" width="20" height="82" rx="10"/><rect x="142" y="34" width="20" height="182" rx="10"/><rect x="178" y="70" width="20" height="110" rx="10"/><rect x="214" y="50" width="20" height="150" rx="10"/></g><g fill="#C3CBEA"><rect x="250" y="84" width="20" height="82" rx="10"/><rect x="286" y="66" width="20" height="118" rx="10"/><rect x="322" y="98" width="20" height="54" rx="10"/><rect x="358" y="110" width="20" height="30" rx="10"/></g></svg></section>
+<section class="c mint" id="focus"><h2>Фокус</h2><p>Телефон подождёт</p><div class="big">25:00</div></section>
+<section class="c" id="steps"><h2>Шаги</h2><p>Два готово, один в работе</p><div class="row" style="bottom:222px"><i></i>Вход</div><div class="row" style="bottom:128px"><i></i>Тексты</div><div class="row" style="bottom:34px"><i style="background:none;border:4px solid #5C6DA5"></i>Гости</div></section>
+<section class="c sun" id="meet"><h2>Показ версии</h2><p>Через десять минут</p><div class="big">12:30</div></section>
+<section class="c" id="pace"><h2>Темп</h2><p>Четверг лучший</p>
+  <svg viewBox="0 0 420 300"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7A66" stop-opacity=".7"/><stop offset="1" stop-color="#FF7A66" stop-opacity="0"/></linearGradient></defs><path d="M0 220 C60 210 80 150 130 160 S220 210 260 110 S350 60 420 84 V300 H0 Z" fill="url(#g)"/><path d="M0 220 C60 210 80 150 130 160 S220 210 260 110 S350 60 420 84" fill="none" stroke="#FF7A66" stroke-width="10"/></svg></section>
+<section class="c sky" id="ideas"><h2>Идеи</h2><p>Ничего не теряется</p><div class="pills"><b style="background:#FFFFFF">Подкаст</b><b style="background:#FFD166">Гайд</b><b style="background:#3EE0B0">Встреча клуба</b><b style="background:#FF9CC8">Опрос</b><b style="background:#FFFFFF">Новая тема</b></div></section>
+</html>

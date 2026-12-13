@@ -1,0 +1,60 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: ffmpeg
+        shell: bash
+        run: |
+          case "$RUNNER_OS" in
+            Linux) sudo apt-get update -q && sudo apt-get install -y -q ffmpeg ;;
+            macOS) brew install ffmpeg ;;
+            Windows) choco install ffmpeg -y --no-progress ;;
+          esac
+      - run: uvx ruff check .
+      - run: uv run --python 3.12 --with pytest --with numpy --with pillow pytest -q tests
+      - name: cards from the example page
+        run: |
+          uv run skills/make-blender-video/scripts/video.py setup
+          uv run skills/make-blender-video/scripts/video.py new demo
+          uv run skills/make-blender-video/scripts/video.py cards demo
+
+  blender:
+    runs-on: ubuntu-latest
+    env:
+      BLENDER_VERSION: 5.3.0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/cache@v4
+        id: blender
+        with:
+          path: ~/blender
+          key: blender-${{ env.BLENDER_VERSION }}
+      - if: steps.blender.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/blender
+          curl -fsSL "https://download.blender.org/release/Blender${BLENDER_VERSION%.*}/blender-${BLENDER_VERSION}-linux-x64.tar.xz" | tar -xJ -C ~/blender --strip-components=1
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 libgl1 libegl1
+      - run: uv run skills/make-blender-video/scripts/video.py setup
+      - run: BLENDER=~/blender/blender uv run tests/blender_smoke.py stills
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stills
+          path: stills
+          if-no-files-found: ignore

@@ -1,0 +1,78 @@
+# Настройки ролика. Здесь пример «Орбита» — вымышленный продукт. Замените его на свой и пересоберите.
+# Пути — от этого файла. Всё, чего здесь нет, берётся по умолчанию.
+
+name = "orbita"                     # имя готовых файлов в out/
+
+[brand]
+logo = "logo.svg"                   # знак: SVG с залитыми фигурами, обводку переведите в контуры
+accent = 1                          # какая фигура знака подмигивает (счёт с нуля); уберите строку, если никакая
+title = "Орбита"                    # надпись в финале; пустая строка — без неё
+tagline = "Все планы на одном экране"
+
+[colors]                            # всё освещение и фон строятся из этих шести цветов
+dark = "#0B1124"                    # тёмный фон
+primary = "#3EE0B0"                 # главный цвет продукта: знак, надпись, тёплое пятно фона
+blue = "#1F62E0"
+violet = "#6C3FC9"
+warm = "#FFD2A6"                    # главный свет
+cold = "#5A7BFF"                    # контурный свет
+
+# ───── Экран, который собирается в третьей сцене ─────
+[screen]
+source = "screen.html"              # страница, ссылка https://… или картинка .png
+width = 1320                        # размер окна в точках
+height = 900
+radius = 26                         # скругление всего экрана
+hop = "k3"                          # эта карточка подпрыгивает в конце
+press = "start"                     # а эта нажимается
+
+# Порядок карточек = порядок вылета. layer = 2 — мелкая карточка поверх крупной.
+# Вылет считается сам; у любой карточки его можно задать руками:
+#   start = 170 (кадр), duration = 24, offset = [8, 2, 6], rotation = [0, 40, 10], height = 0.12
+cards = [
+  { id = "mission", selector = "#mission" },
+  { id = "day", selector = "#day" },
+  { id = "pulse", selector = "#pulse" },
+  { id = "menu", selector = "#menu" },
+  { id = "tasks", selector = "#tasks" },
+  { id = "k1", selector = "#k1", layer = 2 },
+  { id = "k2", selector = "#k2", layer = 2 },
+  { id = "k3", selector = "#k3", layer = 2 },
+  { id = "t1", selector = "#t1", layer = 2 },
+  { id = "t2", selector = "#t2", layer = 2 },
+  { id = "t3", selector = "#t3", layer = 2 },
+  { id = "peak", selector = "#peak", layer = 2 },
+  { id = "start", selector = "#start", layer = 2 },
+]
+
+[screen.figure]                     # предмет, который выскакивает над экраном; раздел можно удалить
+file = "figure.svg"
+selector = "#rocket"                # пустое место на странице, куда он встаёт
+
+# ───── Карточки, которые летят в первых двух сценах ─────
+[deck]
+source = "deck.html"
+width = 1400
+cards = [
+  { id = "week", selector = "#week" },
+  { id = "launch", selector = "#launch" },
+  { id = "orbits", selector = "#orbits" },
+  { id = "note", selector = "#note" },
+  { id = "focus", selector = "#focus" },
+  { id = "steps", selector = "#steps" },
+  { id = "meet", selector = "#meet" },
+  { id = "pace", selector = "#pace" },
+  { id = "ideas", selector = "#ideas" },
+]
+
+[icons]                             # плоские картинки на прозрачном фоне, объём появится сам
+files = ["icons/planet.svg", "icons/calendar.svg", "icons/chat.svg", "icons/bolt.svg", "icons/check.svg", "icons/star.svg"]
+
+[video]
+samples = 96                        # качество: больше — чище и дольше
+
+[sound]
+music = 1.0
+effects = 1.0
+lufs = -14                          # громкость, к которой приводят YouTube и соцсети
+transpose = 0                       # сдвиг тональности в полутонах

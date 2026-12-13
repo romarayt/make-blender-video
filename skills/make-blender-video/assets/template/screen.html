@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<!-- Вымышленный продукт «Орбита»: один экран 1320×900. Замените на свой экран или дайте ссылку в project.toml.
+     Для ролика важно: крупный текст, мало слов, у каждой карточки свой id. -->
+<meta charset="utf-8">
+<title>Орбита — экран</title>
+<style>
+@font-face { font-family: Inter; src: url(fonts/Inter.ttf); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1320px; height: 900px; overflow: hidden; background: #0C1222; color: #F1F4FF; font: 500 17px/1.35 Inter, sans-serif; position: relative; }
+.card { position: absolute; border-radius: 24px; background: #172038; border: 1.5px solid #2A3658; padding: 24px; }
+h2 { font-size: 22px; font-weight: 680; letter-spacing: -.01em; }
+.dim { color: #93A0C8; }
+.num { font-weight: 720; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.tile { position: absolute; border-radius: 18px; padding: 16px 18px; }
+
+/* меню */
+#menu { left: 28px; top: 28px; width: 236px; height: 844px; background: #131B30; }
+#menu .brand { display: flex; align-items: center; gap: 12px; font-size: 25px; font-weight: 720; margin: 2px 0 34px; }
+#menu .brand img { width: 36px; }
+#menu a { display: flex; align-items: center; gap: 13px; height: 50px; padding: 0 15px; border-radius: 15px; color: #A9B5DA; font-weight: 560; margin-bottom: 6px; }
+#menu a i { width: 12px; height: 12px; border-radius: 50%; border: 3px solid currentColor; }
+#menu a.on { background: #3EE0B0; color: #06231B; font-weight: 680; }
+#menu .group { margin: 34px 15px 12px; }
+#menu .proj { display: flex; align-items: center; gap: 13px; height: 42px; padding: 0 15px; font-weight: 560; }
+#menu .proj i { width: 14px; height: 14px; border-radius: 5px; }
+#menu .team { position: absolute; left: 24px; right: 24px; bottom: 24px; }
+#menu .team p { margin-bottom: 12px; }
+.faces { display: flex; }
+.faces b { width: 44px; height: 44px; border-radius: 50%; margin-right: -9px; border: 3px solid #131B30; display: grid; place-items: center; font-size: 16px; color: #10162A; }
+
+/* главная карточка */
+#mission { left: 288px; top: 28px; width: 652px; height: 380px; border: 0; overflow: hidden; background: linear-gradient(120deg, #3B2BB8 0%, #5B3FE0 46%, #8A4FE8 100%); padding: 34px 36px; }
+#mission svg { position: absolute; right: -50px; top: -42px; width: 500px; }
+#mission small { font-size: 17px; color: #D5CCFF; font-weight: 560; }
+#mission h1 { font-size: 56px; line-height: 1.02; letter-spacing: -.035em; font-weight: 740; margin: 12px 0 16px; }
+#mission p { font-size: 20px; color: #E4DEFF; width: 290px; }
+#start { left: 324px; top: 314px; width: 216px; height: 62px; border-radius: 20px; background: #3EE0B0; color: #06231B; font-size: 21px; font-weight: 720; display: grid; place-items: center; position: absolute; }
+#rocket { position: absolute; left: 706px; top: 106px; width: 176px; height: 176px; }
+
+/* расписание */
+#day { left: 964px; top: 28px; width: 328px; height: 380px; }
+#day ul { list-style: none; padding: 0; margin-top: 18px; }
+#day li { display: grid; grid-template-columns: 62px 1fr; align-items: center; height: 62px; border-radius: 15px; padding: 0 15px; background: #202B4A; margin-bottom: 9px; font-weight: 600; }
+#day li span { color: #93A0C8; font-variant-numeric: tabular-nums; }
+#day li.now { background: #FFB547; color: #2B1A00; }
+#day li.now span { color: #6B4300; }
+
+/* показатели */
+.kpi { top: 432px; width: 201px; height: 132px; }
+.kpi .num { font-size: 45px; line-height: 1.1; }
+.kpi p { font-weight: 600; font-size: 17px; }
+#k1 { left: 288px; background: #FF7A66; color: #310A05; }
+#k2 { left: 513.5px; background: #5CC8FF; color: #04243A; }
+#k3 { left: 739px; background: #FFD166; color: #332200; }
+
+/* график и задачи */
+#pulse { left: 288px; top: 588px; width: 652px; height: 284px; }
+#pulse svg { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 196px; }
+#peak { left: 712px; top: 612px; width: 148px; height: 78px; background: #0C1222; border: 1.5px solid #3EE0B0; padding: 11px 16px; }
+#peak .num { font-size: 25px; color: #3EE0B0; line-height: 1.15; }
+#peak p { font-size: 14px; }
+#tasks { left: 964px; top: 432px; width: 328px; height: 440px; }
+.task { left: 984px; width: 288px; height: 76px; background: #202B4A; border: 1.5px solid #33416B; display: flex; align-items: center; gap: 14px; font-weight: 600; font-size: 18px; }
+.task i { width: 28px; height: 28px; border-radius: 9px; border: 3px solid #5C6DA5; flex: none; }
+.task.done i { background: #3EE0B0; border-color: #3EE0B0; }
+#t1 { top: 500px; } #t2 { top: 588px; } #t3 { top: 676px; }
+#add { position: absolute; left: 18px; top: 352px; height: 60px; width: 288px; color: #93A0C8; display: grid; place-items: center; border: 2px dashed #33416B; border-radius: 18px; font-weight: 600; }
+</style>
+
+<section class="card" id="menu">
+  <div class="brand"><img src="logo.svg" alt="">Орбита</div>
+  <a class="on"><i></i>Сегодня</a><a><i></i>Проекты</a><a><i></i>Встречи</a><a><i></i>Заметки</a><a><i></i>Отчёты</a>
+  <p class="dim group">Проекты</p><p class="proj"><i style="background:#8A4FE8"></i>Приложение</p><p class="proj"><i style="background:#FF7A66"></i>Подкаст</p><p class="proj"><i style="background:#FFD166"></i>Клуб</p>
+  <div class="team"><p class="dim">На связи</p><div class="faces"><b style="background:#FF9CC8">А</b><b style="background:#FFD166">М</b><b style="background:#5CC8FF">К</b><b style="background:#3EE0B0">Т</b></div></div>
+</section>
+
+<section class="card" id="mission">
+  <svg viewBox="0 0 500 500" fill="none"><g stroke="#FFFFFF" stroke-opacity=".28" stroke-width="2.5"><circle cx="250" cy="250" r="112"/><circle cx="250" cy="250" r="168"/><circle cx="250" cy="250" r="226"/></g><circle cx="250" cy="250" r="62" fill="#FFFFFF" fill-opacity=".14"/><circle cx="329" cy="171" r="13" fill="#FFD166"/><circle cx="398" cy="330" r="17" fill="#3EE0B0"/><circle cx="69" cy="114" r="11" fill="#FF9CC8"/></svg>
+  <small>Проект недели</small>
+  <h1>Запуск<br>приложения</h1>
+  <p>Осталось три шага. Команда готова.</p>
+</section>
+<div id="start">Запустить</div>
+<div id="rocket"></div>
+
+<section class="card" id="day">
+  <h2>Расписание</h2>
+  <ul><li><span>10:00</span>Планёрка</li><li class="now"><span>12:30</span>Показ версии</li><li><span>15:00</span>Разбор отзывов</li><li><span>17:30</span>Итоги дня</li></ul>
+</section>
+
+<div class="tile kpi" id="k1"><div class="num">18</div><p>задач закрыто</p></div>
+<div class="tile kpi" id="k2"><div class="num">4 ч</div><p>без встреч</p></div>
+<div class="tile kpi" id="k3"><div class="num">92%</div><p>план недели</p></div>
+
+<section class="card" id="pulse">
+  <h2>Темп команды</h2><p class="dim">Закрытые задачи по дням</p>
+  <svg viewBox="0 0 652 196" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3EE0B0" stop-opacity=".55"/><stop offset="1" stop-color="#3EE0B0" stop-opacity="0"/></linearGradient></defs>
+  <path d="M0 150 C60 140 90 104 150 112 S250 160 310 118 S430 30 500 34 S610 92 652 70 V196 H0 Z" fill="url(#g)"/><path d="M0 150 C60 140 90 104 150 112 S250 160 310 118 S430 30 500 34 S610 92 652 70" fill="none" stroke="#3EE0B0" stroke-width="6" stroke-linecap="round"/><circle cx="500" cy="34" r="11" fill="#0C1222" stroke="#3EE0B0" stroke-width="6"/></svg>
+</section>
+<div class="tile" id="peak"><div class="num">+6</div><p class="dim">пик в четверг</p></div>
+
+<section class="card" id="tasks"><h2>Ближайшие шаги</h2><div id="add">+ Добавить шаг</div></section>
+<div class="tile task done" id="t1"><i></i>Проверить вход</div>
+<div class="tile task done" id="t2"><i></i>Обновить тексты</div>
+<div class="tile task" id="t3"><i></i>Позвать первых</div>
+</html>
